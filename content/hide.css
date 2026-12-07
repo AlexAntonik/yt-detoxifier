@@ -103,5 +103,32 @@ ytd-watch-flexy:not([theater]) #comments {
   max-width: none !important;
 }
 
-/* 6. Infinite scroll in subscriptions stays untouched:
+/* 6. Playlist panel — stretch over the free space of the sidebar
+ *    column. YouTube caps the panel itself with a stylesheet
+ *    max-height (e.g. 407px) — remove the cap in both modes. In the
+ *    default mode #secondary is a flex item stretched to match the
+ *    taller #primary column (comments), so a flex column layout lets
+ *    the panel grow while its item list scrolls internally.
+ *    Theater mode keeps its native positioning. */
+ytd-playlist-panel-renderer {
+  max-height: none !important;
+}
+
+ytd-watch-flexy:not([theater]) #secondary {
+  display: flex;
+  flex-direction: column;
+}
+
+ytd-watch-flexy:not([theater]) ytd-playlist-panel-renderer {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+ytd-watch-flexy:not([theater]) ytd-playlist-panel-renderer #container {
+  flex: 1 1 auto;
+  max-height: none !important;
+}
+
+/* 7. Infinite scroll in subscriptions stays untouched:
  *    the chronological subscriptions feed is not hidden. */
