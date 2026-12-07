@@ -8,6 +8,10 @@
     }
   },
   "version": "1.0.0",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
   "description": "YouTube detox: the home feed is replaced with subscriptions, sidebar recommendations and Shorts are removed. Playlists, stream chat and comments stay untouched. No off switch.",
   "content_scripts": [
     {
