@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "yt-detox",
+  "name": "yt-detoxifier",
   "browser_specific_settings": {
     "gecko": {
-      "id": "yt-detox@yt-detox",
+      "id": "yt-detoxifier@yt-detoxifier",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": ["none"]
@@ -18,7 +18,7 @@
     "48": "icons/icon.svg",
     "96": "icons/icon.svg"
   },
-  "description": "YouTube detox: the home feed is replaced with subscriptions, sidebar recommendations and Shorts are removed. Playlists, stream chat and comments stay untouched. No off switch.",
+  "description": "Replace the YouTube home feed with your subscriptions, remove Shorts and recommendations. No settings, no off switch.",
   "content_scripts": [
     {
       "matches": ["*://*.youtube.com/*"],

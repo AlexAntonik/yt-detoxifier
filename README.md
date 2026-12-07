@@ -1,4 +1,4 @@
-# yt-detox
+# yt-detoxifier
 
 A detox extension for YouTube. No settings, no off switch. Detox guaranteed.
 

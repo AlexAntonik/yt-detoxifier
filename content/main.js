@@ -1,5 +1,5 @@
 /*
- * yt-detox — navigation script.
+ * yt-detoxifier — navigation script.
  *
  * YouTube is a SPA: internal navigations happen without a page reload.
  * Intercepting the initial URL is not enough — every internal navigation
@@ -95,7 +95,7 @@
     if (shouldCollapse === lastCollapsed) return;
     lastCollapsed = shouldCollapse;
 
-    flexy.classList.toggle("yt-detox-collapse", shouldCollapse);
+    flexy.classList.toggle("yt-detoxifier-collapse", shouldCollapse);
 
     // Fire twice: immediately, and after YouTube applies its own styles
     // for the new layout.

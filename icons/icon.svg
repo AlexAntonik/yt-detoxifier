@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <!-- yt-detox: YouTube-style play button, sliced by a horizontal
+  <!-- yt-detoxifier: YouTube-style play button, sliced by a horizontal
        white bar. Bar thickness = 1/4 of the triangle height (14/4
        = 3.5), centered on the triangle, across the full logo width. -->
   <rect x="3" y="11" width="42" height="26" rx="6.5" fill="#ff0033"/>

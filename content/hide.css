@@ -1,5 +1,5 @@
 /*
- * yt-detox — element hiding via CSS.
+ * yt-detoxifier — element hiding via CSS.
  * Principle: only algorithmic blocks are hidden.
  * Playlist panel, live chat and comments are left untouched.
  */
@@ -60,9 +60,9 @@ ytd-pivot-bar-item-renderer:has(a[href^="/shorts"]) {
  *    content/main.js tracks the column contents:
  *      - playlist, stream chat or an open panel (chapters/transcript)
  *        -> column visible;
- *      - otherwise -> yt-detox-collapse class, column hidden, player
+ *      - otherwise -> yt-detoxifier-collapse class, column hidden, player
  *        and comments take the full width. */
-ytd-watch-flexy.yt-detox-collapse #secondary {
+ytd-watch-flexy.yt-detoxifier-collapse #secondary {
   display: none !important;
 }
 
