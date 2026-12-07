@@ -1,0 +1,107 @@
+/*
+ * yt-detox — element hiding via CSS.
+ * Principle: only algorithmic blocks are hidden.
+ * Playlist panel, live chat and comments are left untouched.
+ */
+
+/* 1. Home feed — hidden instantly to avoid a flash of recommendations
+ *    before the script redirects to /feed/subscriptions. */
+ytd-browse[page-subtype="home"] {
+  display: none !important;
+}
+
+/* 2. Related-videos sidebar on watch pages. The playlist panel and
+ *    live chat are separate DOM neighbors and stay in place. */
+ytd-watch-next-secondary-results-renderer,
+ytd-compact-autoplay-renderer {
+  display: none !important;
+}
+
+/* Fallback: recommendations sometimes arrive as standalone cards
+ * inside #secondary (DOM structure varies). */
+#secondary ytd-compact-video-renderer,
+#secondary ytd-item-section-renderer > #contents > ytd-compact-video-renderer {
+  display: none !important;
+}
+
+/* 3. Shorts — shelves and cards in subscriptions/search. */
+ytd-reel-shelf-renderer,
+ytd-rich-shelf-renderer,
+yt-shorts-lockup-view-model,
+ytd-shorts-lockup-view-model,
+ytm-shorts-lockup-view-model {
+  display: none !important;
+}
+
+/* Shorts card inside the subscriptions grid — hide the whole grid
+ * item instead of its internals. */
+ytd-rich-item-renderer:has(yt-shorts-lockup-view-model),
+ytd-rich-item-renderer:has(ytd-reel-shelf-renderer) {
+  display: none !important;
+}
+
+/* 4. Guide menu: remove "Home" and "Shorts" entries
+ *    (full guide and the mini-guide of the collapsed panel). */
+ytd-guide-entry-renderer:has(> a[href^="/shorts"]),
+ytd-guide-entry-renderer:has(> a[href="/"]),
+ytd-mini-guide-entry-renderer:has(> a[href^="/shorts"]),
+ytd-mini-guide-entry-renderer:has(> a[href="/"]),
+ytd-guide-section-renderer ytd-guide-entry-renderer:has(a[aria-label*="Shorts" i]) {
+  display: none !important;
+}
+
+/* Shorts button in the mobile bottom navigation */
+ytd-pivot-bar-item-renderer:has(ytd-pivot-bar-item-renderer a[href^="/shorts"]),
+ytd-pivot-bar-item-renderer:has(a[href^="/shorts"]) {
+  display: none !important;
+}
+
+/* 5. Watch page: dynamic secondary column.
+ *    content/main.js tracks the column contents:
+ *      - playlist, stream chat or an open panel (chapters/transcript)
+ *        -> column visible;
+ *      - otherwise -> yt-detox-collapse class, column hidden, player
+ *        and comments take the full width. */
+ytd-watch-flexy.yt-detox-collapse #secondary {
+  display: none !important;
+}
+
+/* 5.5 Full-width watch area (default mode only).
+ *    Width constraints cascade from above:
+ *      ytd-watch-flexy (width held by YouTube's inline style)
+ *        -> #columns
+ *          -> #primary (max-width = player width from JS)
+ *            -> #below / metadata / comments
+ *    Override every link of the chain plus the JS-computed player
+ *    dimensions (flexy's inline custom properties carry no !important,
+ *    so these rules win).
+ *    In theater mode YouTube manages the layout itself: the live chat
+ *    sits beside the player and extends below it, so #primary/#below
+ *    must keep their native widths — stretching them makes the top of
+ *    the metadata slide under the chat panel. */
+ytd-watch-flexy:not([theater]) {
+  width: 100% !important;
+  /* Player spans the full page width (16:9 height) */
+  --ytd-watch-flexy-player-width: 100vw !important;
+  --ytd-watch-flexy-player-height: calc(100vw * 9 / 16) !important;
+}
+
+ytd-watch-flexy:not([theater]) #columns {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+ytd-watch-flexy:not([theater]) #primary {
+  max-width: none !important;
+  width: auto !important;
+}
+
+ytd-watch-flexy:not([theater]) #below,
+ytd-watch-flexy:not([theater]) ytd-watch-metadata,
+ytd-watch-flexy:not([theater]) ytd-comments,
+ytd-watch-flexy:not([theater]) #comments {
+  max-width: none !important;
+}
+
+/* 6. Infinite scroll in subscriptions stays untouched:
+ *    the chronological subscriptions feed is not hidden. */

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "yt-detox",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yt-detox@yt-detox",
+      "strict_min_version": "121.0"
+    }
+  },
+  "version": "1.0.0",
+  "description": "YouTube detox: the home feed is replaced with subscriptions, sidebar recommendations and Shorts are removed. Playlists, stream chat and comments stay untouched. No off switch.",
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "exclude_matches": ["*://music.youtube.com/*"],
+      "js": ["content/main.js"],
+      "css": ["content/hide.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
