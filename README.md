@@ -1,6 +1,6 @@
 # yt-detox
 
-A detox extension for YouTube. No settings, no off switch. Detox garantied.
+A detox extension for YouTube. No settings, no off switch. Detox guaranteed.
 
 ## Features
 
