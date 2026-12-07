@@ -3,7 +3,7 @@
   "name": "yt-detoxifier",
   "browser_specific_settings": {
     "gecko": {
-      "id": "yt-detoxifier@yt-detoxifier",
+      "id": "{255bea6e-4bfa-491b-a108-ef295daf3c50}",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": ["none"]
@@ -18,7 +18,7 @@
     "48": "icons/icon.svg",
     "96": "icons/icon.svg"
   },
-  "description": "Replace the YouTube home feed with your subscriptions, remove Shorts and recommendations. No settings, no off switch.",
+  "description": "Replace the YouTube home feed with your subscriptions, remove Shorts and recommendations. No settings, no off switch",
   "content_scripts": [
     {
       "matches": ["*://*.youtube.com/*"],
