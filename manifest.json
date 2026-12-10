@@ -15,8 +15,10 @@
   },
   "version": "1.0.0",
   "icons": {
+    "32": "icons/icon.svg",
     "48": "icons/icon.svg",
-    "96": "icons/icon.svg"
+    "96": "icons/icon.svg",
+    "128": "icons/icon-128.png"
   },
   "description": "Replace the YouTube home feed with your subscriptions, remove Shorts and recommendations. No settings, no off switch",
   "content_scripts": [
